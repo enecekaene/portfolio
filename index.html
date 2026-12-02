@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Neil Christian Kouko Noubouh">
+<meta name="copyright" content="Neil Christian Kouko Noubouh">
+<meta name="description" content="Portfolio de Neil Christian Kouko Noubouh: arquitectura, moda y diseño gráfico.">
+<title>enecekaene's portfolio</title>
+<style>
+  :root { --bg:#fff; --fg:#000; --muted:#e9e9e9; --cap:#444; }
+  [data-theme="dark"] { --bg:#000; --fg:#fff; --muted:#222; --cap:#bbb; color-scheme:dark; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--fg); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+  section { min-height:100vh; padding:12vh 0; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+
+  /* Textos fijos de navegación */
+  .nav { position:fixed; z-index:10; font-size:15px; font-weight:700; letter-spacing:.01em; color:var(--fg); text-decoration:none; }
+  .nav:hover { text-decoration:underline; }
+  .nav:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
+  .n-l { left:13px; top:50%; transform:translateY(-50%); }
+  .n-r { right:13px; top:50%; transform:translateY(-50%); }
+  .n-bl { left:13px; bottom:14px; }
+  .n-br { right:13px; bottom:14px; }
+  .n-tl { left:13px; top:12px; }
+  .n-tr { right:13px; top:12px; }
+  button.nav, .lang button { background:none; border:0; cursor:pointer; font-family:inherit; font-size:inherit; font-weight:inherit; color:inherit; padding:0; }
+  .lang button { opacity:.45; }
+  .lang button[aria-pressed="true"] { opacity:1; text-decoration:underline; }
+
+  /* Pies de foto: monoespaciada pequeña, centrada */
+  .cap { font-family:"Courier New",Courier,monospace; font-size:11px; line-height:14px; letter-spacing:.04em; text-align:center; color:var(--cap); white-space:pre-line; margin-top:44px; max-width:min(90vw,900px); }
+
+  /* Intro */
+  .pair { display:flex; width:min(48vw,920px); min-width:300px; }
+  .pair figure { flex:1; }
+  .pair img { display:block; width:100%; height:auto; }
+  .pair .cap { margin-top:56px; }
+
+  /* Slideshow */
+  .show { width:100%; display:flex; flex-direction:column; align-items:center; position:relative; user-select:none; }
+  .stage { position:relative; display:flex; justify-content:center; align-items:center; height:62vh; max-width:min(52vw,960px); min-width:260px; }
+  .stage img { display:block; max-height:62vh; max-width:100%; width:auto; height:auto; }
+  .stage .ph { width:min(48vw,640px); height:62vh; background:var(--muted); display:flex; align-items:center; justify-content:center; font:11px "Courier New",monospace; color:#777; text-align:center; padding:20px; }
+  .zone { position:absolute; top:0; bottom:0; width:50vw; z-index:2; background:none; border:0; }
+  .zone.prev { right:50%; cursor:w-resize; }
+  .zone.next { left:50%; cursor:e-resize; }
+  .show .cap { min-height:56px; }
+  .show.single .zone { cursor:default; }
+
+  /* Pie de página */
+  .foot { font-family:"Courier New",Courier,monospace; font-size:11px; line-height:14px; letter-spacing:.04em; text-align:center; white-space:pre-line; color:var(--cap); padding:0 130px 56px; }
+
+  /* Perfil / CV */
+  #perfil { justify-content:flex-start; align-items:stretch; padding:44px 13px 14vh; }
+  .cv { font-family:"Courier New",Courier,monospace; font-size:11px; line-height:14px; letter-spacing:.04em; white-space:pre-line; display:grid; grid-template-columns:1fr 1fr; width:100%; }
+  .cv img { display:block; width:136px; height:auto; filter:grayscale(1); }
+  .cv .ph { width:136px; height:182px; background:var(--muted); font-size:10px; padding:8px; }
+  .cv-main { max-width:640px; }
+  .cv-main .intro { max-width:460px; }
+  .cv-cols { display:grid; grid-template-columns:310px 310px; margin-top:28px; }
+  .cv-main .gap { display:block; height:42px; }
+  .cv a { color:inherit; text-decoration:none; }
+  .cv a:hover { text-decoration:underline; }
+
+  @media (max-width:700px) {
+    .pair { flex-direction:column; width:78vw; }
+    .stage { max-width:78vw; height:48vh; } .stage img { max-height:48vh; }
+    .nav { font-size:13px; }
+    .n-l, .n-r { top:auto; bottom:44px; transform:none; }
+    .foot { padding:0 13px 84px; }
+    .cv, .cv-cols { grid-template-columns:1fr; } .cv img { margin-bottom:24px; } .cv-cols > div { margin-bottom:28px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<a class="nav n-l"  href="#perfil">enecekaene</a>
+<a class="nav n-r"  href="#arquitectura" data-k="navArq">arquitectura</a>
+<a class="nav n-bl" href="#moda" data-k="navModa">moda</a>
+<button class="nav n-tl" id="theme" type="button">modo oscuro</button>
+<div class="nav n-tr lang"><button type="button" data-l="es">es</button> / <button type="button" data-l="en">en</button></div>
+<a class="nav n-br" href="#diseno" data-k="navDis">diseño gráfico</a>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="pair">
+    <figure>
+      <img src="images/portada.jpg" alt="Portada de la revista enecekaene, issue 1">
+      <figcaption class="cap" data-k="capFront">portada
+enecekaene issue 1</figcaption>
+    </figure>
+    <figure>
+      <img src="images/contraportada.jpg" alt="Contraportada de la revista enecekaene, issue 1">
+      <figcaption class="cap" data-k="capBack">contraportada
+enecekaene issue 1</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="arquitectura"><div class="show" data-key="arquitectura"></div></section>
+<section id="moda"><div class="show" data-key="moda"></div></section>
+<section id="diseno"><div class="show" data-key="diseno"></div></section>
+
+<!-- PERFIL (CV) -->
+<section id="perfil">
+  <div class="cv">
+    <div><img src="images/perfil.jpg" alt="Retrato de Neil Christian Kouko Noubouh" onerror="this.outerHTML='<div class=&quot;ph&quot;>falta la imagen<br>images/perfil.jpg</div>'"></div>
+    <div class="cv-main">
+      <div class="intro" data-k="cvIntro">curriculum vitae
+
+
+Neil Christian Kouko Noubouh
+<a href="mailto:nckoukonoubouh@gmail.com">nckoukonoubouh@gmail.com</a>
+Instagram: <a href="https://instagram.com/neillchristiann" target="_blank" rel="noopener">@neillchristiann</a> <a href="https://instagram.com/enecekaene" target="_blank" rel="noopener">@enecekaene</a>
+LinkedIn: <a href="https://www.linkedin.com/in/neillchristiann" target="_blank" rel="noopener">@neillchristiann</a>
+
+Apasionado por la moda, la estética y la fotografía, con experiencia en atención al cliente y venta en tienda.
+Mi formación en Arquitectura (UCLM), donde manejo CAD y Adobe, aportando buen ojo para el detalle y sensibilidad visual a cualquier espacio o producto.
+
+
+
+educación
+
+Bachillerato
+tecnológico
+IES Carpetania
+sep. 2021-jul. 2023
+
+Grado universitario
+en Arquitectura
+UCLM
+sep. 2023-actualidad</div>
+      <span class="gap"></span>
+      <div class="cv-cols">
+        <div data-k="cvExp">experiencia
+
+Camarero / Staff / Azafato de eventos
+en festivales y pubs variados
+2025-actualidad
+
+Manipulador de alimentos
+en Mission Foods Iberia SAP.
+jul. 2025
+
+Guía de museo
+en “Miradas fragmentadas”
+mar.-may. 2025
+
+Dependiente de tienda
+en Scuffers
+ago. 2025
+
+Becario colaborador
+“Difusión”
+en Escuela de Arquitectura Toledo
+2026
+
+Manipulador textil
+en Ceva Logistics
+jul. 2026</div>
+        <div data-k="cvCourses">cursos
+
+Inside LVMH
+en Creation &amp; Branding, Retail &amp; Customer Experience
+jul. 2024
+
+Herramientas gráficas para la arquitectura
+sobre AutoCAD, InDesing, etc.
+UCLM
+oct. 2023-nov. 2023
+
+
+habilidades
+
+Adobe          +++
+Microsoft      +++
+HTML &amp; CSS     ++
+RRSS           ++++
+CAD            ++++
+Fotografía     ++++</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot" data-k="footer">© 2026 Neil Christian Kouko Noubouh. Todos los derechos reservados.
+No está permitida la reproducción ni el uso comercial de los trabajos expuestos sin autorización previa.</footer>
+
+<script>
+/* ============================================================
+   EDITA AQUÍ TUS PROYECTOS
+   Cada proyecto: imagen (carpeta images/) + texto del pie de foto.
+   Las líneas del texto se separan con \n
+   ============================================================ */
+const PROJECTS = {
+  arquitectura: [
+    { img:"images/arq-01.jpg",
+      es:"neue Zocodover\nla tarea de implementar 70 viviendas en un sitio tan histórico como es la plaza de zocodover, además de zonas determinadas para los estudiantes que convivan\nPlaza de Zocodover, Toledo",
+      en:"neue Zocodover\nthe task of building 70 homes on a site as historic as Plaza de Zocodover, plus designated areas for the students who live there\nPlaza de Zocodover, Toledo" },
+    { img:"images/arq-02.jpg",
+      es:"neue 10969\nañadir a una zona determinada de berlin 6000 viviendas, incluyendo y añadiendo todos los usos necesarios para sus habitantes\nFriedrichstraße, Berlin",
+      en:"neue 10969\nadd 6,000 homes to a defined area of Berlin, including and adding all the uses its inhabitants need\nFriedrichstraße, Berlin" },
+    { img:"images/arq-03.jpg",
+      es:"43 viviendas\nentender una vivienda en su manera de vivir: recorriendo y viendo, tanto por dentro como hacia fuera\nPeris+Toral arquitectes en Ibiza\npor Proyectos 4, eAt",
+      en:"43 homes\nunderstanding a home through the way it is lived in: walking through it and looking, both inside and out\nPeris+Toral arquitectes in Ibiza\nby Proyectos 4, eAt" },
+    { img:"images/arq-04.jpg",
+      es:"fondo edificable\nentender una vivienda en su manera de vivir: recorriendo y viendo, tanto por dentro como hacia fuera\nProyectos 5, eAt",
+      en:"buildable depth\nunderstanding a home through the way it is lived in: walking through it and looking, both inside and out\nProyectos 5, eAt" },
+    { img:"images/arq-05.jpg",
+      es:"buscando a mies\nrepresentar volúmenes en un plano mediante proyección paralela sobre tres ejes ortogonales, conservando sus proporciones espaciales\nneue nationalgalerie\npor Dibujo 3, eat",
+      en:"looking for Mies\nrepresenting volumes on a plane through parallel projection along three orthogonal axes, preserving their spatial proportions\nneue nationalgalerie\nby Dibujo 3, eat" }
+  ],
+  moda: [
+    { img:"images/moda-01.jpg", es:"ka·eme·o", en:"ka·eme·o" },
+    { img:"images/moda-02.jpg", es:"eme·eme", en:"eme·eme" },
+    { img:"images/moda-03.jpg", es:"equis", en:"equis" }
+  ],
+  diseno: [
+    { img:"images/diseno-01.jpg", es:"Cartel\npara @la.destileria.1085hub", en:"Poster\nfor @la.destileria.1085hub" },
+    { img:"images/diseno-02.jpg", es:"Cartel\npara beca colaboración 2026", en:"Poster\nfor collaboration scholarship 2026" },
+    { img:"images/diseno-03.jpg", es:"Cartel\npara eAt", en:"Poster\nfor eAt" },
+    { img:"images/diseno-04.jpg", es:"Cartel\npara eAt", en:"Poster\nfor eAt" },
+    { img:"images/diseno-05.jpg", es:"THE MET / LA MAET\npara RadioeAt y @enecekaene", en:"THE MET / LA MAET\nfor RadioeAt and @enecekaene" }
+  ]
+};
+
+/* ---------- Idioma y modo oscuro ---------- */
+let LANG = "es";
+const rerender = [];
+const EN = {
+  navArq:"architecture",
+  footer:"© 2026 Neil Christian Kouko Noubouh. All rights reserved.\nReproduction or commercial use of the works shown is not permitted without prior authorization.", navModa:"fashion", navDis:"graphic design",
+  capFront:"front cover\nenecekaene issue 1", capBack:"back cover\nenecekaene issue 1",
+  cvIntro:`curriculum vitae
+
+
+Neil Christian Kouko Noubouh
+<a href="mailto:nckoukonoubouh@gmail.com">nckoukonoubouh@gmail.com</a>
+Instagram: <a href="https://instagram.com/neillchristiann" target="_blank" rel="noopener">@neillchristiann</a> <a href="https://instagram.com/enecekaene" target="_blank" rel="noopener">@enecekaene</a>
+LinkedIn: <a href="https://www.linkedin.com/in/neillchristiann" target="_blank" rel="noopener">@neillchristiann</a>
+
+Passionate about fashion, aesthetics and photography, with experience in customer service and in-store sales.
+Trained in Architecture (UCLM), where I work with CAD and Adobe, bringing an eye for detail and visual sensitivity to any space or product.
+
+
+
+education
+
+High school diploma
+in technology
+IES Carpetania
+sep. 2021-jul. 2023
+
+University degree
+in Architecture
+UCLM
+sep. 2023-present`,
+  cvExp:`experience
+
+Waiter / Staff / Event host
+at various festivals and pubs
+2025-present
+
+Food handler
+at Mission Foods Iberia SAP.
+jul. 2025
+
+Museum guide
+at “Miradas fragmentadas”
+mar.-may. 2025
+
+Store assistant
+at Scuffers
+aug. 2025
+
+Collaborating scholar
+“Difusión”
+at Toledo School of Architecture
+2026
+
+Textile handler
+at Ceva Logistics
+jul. 2026`,
+  cvCourses:`courses
+
+Inside LVMH
+in Creation &amp; Branding, Retail &amp; Customer Experience
+jul. 2024
+
+Graphic tools for architecture
+on AutoCAD, InDesign, etc.
+UCLM
+oct. 2023-nov. 2023
+
+
+skills
+
+Adobe          +++
+Microsoft      +++
+HTML &amp; CSS     ++
+Social media   ++++
+CAD            ++++
+Photography    ++++`
+};
+const ES = {};
+document.querySelectorAll("[data-k]").forEach(e => ES[e.dataset.k] = e.innerHTML);
+const themeBtn = document.getElementById("theme");
+function themeLabel() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeBtn.textContent = LANG === "en" ? (dark ? "light mode" : "dark mode") : (dark ? "modo claro" : "modo oscuro");
+}
+function setLang(l) {
+  LANG = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-k]").forEach(e => { e.innerHTML = l === "en" ? EN[e.dataset.k] : ES[e.dataset.k]; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  themeLabel();
+  rerender.forEach(f => f());
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+themeBtn.onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  themeLabel();
+};
+
+/* ---------- Slideshow (navegación por zonas del cursor) ---------- */
+document.querySelectorAll(".show").forEach(el => {
+  const items = PROJECTS[el.dataset.key] || [];
+  let i = 0;
+  el.innerHTML = '<div class="stage"><button class="zone prev" aria-label="Anterior"></button><button class="zone next" aria-label="Siguiente"></button><div class="slot"></div></div><p class="cap"></p>';
+  const slot = el.querySelector(".slot"), cap = el.querySelector(".cap");
+  if (items.length < 2) el.classList.add("single");
+
+  function render() {
+    const it = items[i];
+    slot.innerHTML = "";
+    const img = new Image();
+    const c = (LANG === "en" ? it.en : it.es) || it.es;
+    img.alt = c.split("\n")[0];
+    img.onerror = () => { slot.innerHTML = '<div class="ph">falta la imagen<br>' + it.img + '</div>'; };
+    img.src = it.img;
+    slot.appendChild(img);
+    cap.textContent = c;
+  }
+  const go = d => { if (items.length > 1) { i = (i + d + items.length) % items.length; render(); } };
+  el.querySelector(".prev").onclick = () => go(-1);
+  el.querySelector(".next").onclick = () => go(1);
+  el.tabIndex = 0;
+  el.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+  // Gestos táctiles
+  let x0 = null;
+  el.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+  el.addEventListener("touchend", e => { if (x0 !== null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; } });
+  if (items.length) render();
+  rerender.push(() => { if (items.length) render(); });
+});
+
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch (e) {}
+setLang(saved || ((navigator.language || "es").toLowerCase().startsWith("en") ? "en" : "es"));
+</script>
+</body>
+</html>

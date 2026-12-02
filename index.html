@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/enecekaene-logo.ico">
 <meta name="author" content="Neil Christian Kouko Noubouh">
 <meta name="copyright" content="Neil Christian Kouko Noubouh">
 <meta name="description" content="Portfolio de Neil Christian Kouko Noubouh: arquitectura, moda y diseño gráfico.">
@@ -37,6 +38,8 @@
   .pair figure { flex:1; }
   .pair img { display:block; width:100%; height:auto; }
   .pair .cap { margin-top:56px; }
+
+  .pair .ph { width:100%; aspect-ratio:3/4; background:var(--muted); display:flex; align-items:center; justify-content:center; font:11px "Courier New",monospace; color:#777; text-align:center; padding:12px; }
 
   /* Slideshow */
   .show { width:100%; display:flex; flex-direction:column; align-items:center; position:relative; user-select:none; }
@@ -89,12 +92,12 @@
 <section id="intro">
   <div class="pair">
     <figure>
-      <img src="images/portada.jpg" alt="Portada de la revista enecekaene, issue 1">
+      <img data-base="portada" alt="Portada de la revista enecekaene, issue 1">
       <figcaption class="cap" data-k="capFront">portada
 enecekaene issue 1</figcaption>
     </figure>
     <figure>
-      <img src="images/contraportada.jpg" alt="Contraportada de la revista enecekaene, issue 1">
+      <img data-base="contraportada" alt="Contraportada de la revista enecekaene, issue 1">
       <figcaption class="cap" data-k="capBack">contraportada
 enecekaene issue 1</figcaption>
     </figure>
@@ -108,7 +111,7 @@ enecekaene issue 1</figcaption>
 <!-- PERFIL (CV) -->
 <section id="perfil">
   <div class="cv">
-    <div><img src="images/perfil.jpg" alt="Retrato de Neil Christian Kouko Noubouh" onerror="this.outerHTML='<div class=&quot;ph&quot;>falta la imagen<br>images/perfil.jpg</div>'"></div>
+    <div><img data-base="perfil" alt="Retrato de Neil Christian Kouko Noubouh"></div>
     <div class="cv-main">
       <div class="intro" data-k="cvIntro">curriculum vitae
 
@@ -198,35 +201,45 @@ No está permitida la reproducción ni el uso comercial de los trabajos expuesto
    ============================================================ */
 const PROJECTS = {
   arquitectura: [
-    { img:"images/arq-01.jpg",
+    { img:"arq-01",
       es:"neue Zocodover\nla tarea de implementar 70 viviendas en un sitio tan histórico como es la plaza de zocodover, además de zonas determinadas para los estudiantes que convivan\nPlaza de Zocodover, Toledo",
       en:"neue Zocodover\nthe task of building 70 homes on a site as historic as Plaza de Zocodover, plus designated areas for the students who live there\nPlaza de Zocodover, Toledo" },
-    { img:"images/arq-02.jpg",
+    { img:"arq-02",
       es:"neue 10969\nañadir a una zona determinada de berlin 6000 viviendas, incluyendo y añadiendo todos los usos necesarios para sus habitantes\nFriedrichstraße, Berlin",
       en:"neue 10969\nadd 6,000 homes to a defined area of Berlin, including and adding all the uses its inhabitants need\nFriedrichstraße, Berlin" },
-    { img:"images/arq-03.jpg",
+    { img:"arq-03",
       es:"43 viviendas\nentender una vivienda en su manera de vivir: recorriendo y viendo, tanto por dentro como hacia fuera\nPeris+Toral arquitectes en Ibiza\npor Proyectos 4, eAt",
       en:"43 homes\nunderstanding a home through the way it is lived in: walking through it and looking, both inside and out\nPeris+Toral arquitectes in Ibiza\nby Proyectos 4, eAt" },
-    { img:"images/arq-04.jpg",
+    { img:"arq-04",
       es:"fondo edificable\nentender una vivienda en su manera de vivir: recorriendo y viendo, tanto por dentro como hacia fuera\nProyectos 5, eAt",
       en:"buildable depth\nunderstanding a home through the way it is lived in: walking through it and looking, both inside and out\nProyectos 5, eAt" },
-    { img:"images/arq-05.jpg",
+    { img:"arq-05",
       es:"buscando a mies\nrepresentar volúmenes en un plano mediante proyección paralela sobre tres ejes ortogonales, conservando sus proporciones espaciales\nneue nationalgalerie\npor Dibujo 3, eat",
       en:"looking for Mies\nrepresenting volumes on a plane through parallel projection along three orthogonal axes, preserving their spatial proportions\nneue nationalgalerie\nby Dibujo 3, eat" }
   ],
   moda: [
-    { img:"images/moda-01.jpg", es:"ka·eme·o", en:"ka·eme·o" },
-    { img:"images/moda-02.jpg", es:"eme·eme", en:"eme·eme" },
-    { img:"images/moda-03.jpg", es:"equis", en:"equis" }
+    { img:"moda-01", es:"ka·eme·o", en:"ka·eme·o" },
+    { img:"moda-02", es:"eme·eme", en:"eme·eme" },
+    { img:"moda-03", es:"equis", en:"equis" }
   ],
   diseno: [
-    { img:"images/diseno-01.jpg", es:"Cartel\npara @la.destileria.1085hub", en:"Poster\nfor @la.destileria.1085hub" },
-    { img:"images/diseno-02.jpg", es:"Cartel\npara beca colaboración 2026", en:"Poster\nfor collaboration scholarship 2026" },
-    { img:"images/diseno-03.jpg", es:"Cartel\npara eAt", en:"Poster\nfor eAt" },
-    { img:"images/diseno-04.jpg", es:"Cartel\npara eAt", en:"Poster\nfor eAt" },
-    { img:"images/diseno-05.jpg", es:"THE MET / LA MAET\npara RadioeAt y @enecekaene", en:"THE MET / LA MAET\nfor RadioeAt and @enecekaene" }
+    { img:"diseno-01", es:"Cartel\npara @la.destileria.1085hub", en:"Poster\nfor @la.destileria.1085hub" },
+    { img:"diseno-02", es:"Cartel\npara beca colaboración 2026", en:"Poster\nfor collaboration scholarship 2026" },
+    { img:"diseno-03", es:"Cartel\npara eAt", en:"Poster\nfor eAt" },
+    { img:"diseno-04", es:"Cartel\npara eAt", en:"Poster\nfor eAt" },
+    { img:"diseno-05", es:"THE MET / LA MAET\npara RadioeAt y @enecekaene", en:"THE MET / LA MAET\nfor RadioeAt and @enecekaene" }
   ]
 };
+
+/* ---------- Cargador de imágenes: acepta .jpg/.jpeg/.png/.webp y las busca en images/ o en la raíz ---------- */
+const EXTS = ["jpg","jpeg","png","webp","JPG","JPEG","PNG","gif"];
+function loadImg(img, base, fail) {
+  const list = [];
+  ["images/", ""].forEach(d => EXTS.forEach(e => list.push(d + base + "." + e)));
+  let i = 0;
+  img.onerror = () => { i++; if (i < list.length) img.src = list[i]; else if (fail) fail(); };
+  img.src = list[0];
+}
 
 /* ---------- Idioma y modo oscuro ---------- */
 let LANG = "es";
@@ -344,8 +357,7 @@ document.querySelectorAll(".show").forEach(el => {
     const img = new Image();
     const c = (LANG === "en" ? it.en : it.es) || it.es;
     img.alt = c.split("\n")[0];
-    img.onerror = () => { slot.innerHTML = '<div class="ph">falta la imagen<br>' + it.img + '</div>'; };
-    img.src = it.img;
+    loadImg(img, it.img, () => { slot.innerHTML = '<div class="ph">falta la imagen<br>' + it.img + '</div>'; });
     slot.appendChild(img);
     cap.textContent = c;
   }
@@ -361,6 +373,10 @@ document.querySelectorAll(".show").forEach(el => {
   if (items.length) render();
   rerender.push(() => { if (items.length) render(); });
 });
+
+document.querySelectorAll("img[data-base]").forEach(im => loadImg(im, im.dataset.base, () => {
+  const d = document.createElement("div"); d.className = "ph"; d.innerHTML = "falta la imagen<br>" + im.dataset.base; im.replaceWith(d);
+}));
 
 let saved = null;
 try { saved = localStorage.getItem("lang"); } catch (e) {}
